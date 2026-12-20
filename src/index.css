@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 国风手绘主题变量 */
+  --paper: #fdf8f0; /* 宣纸底 */
+  --ink: #332d26; /* 墨色 */
+  --jade: #38a07f; /* 青瓷绿主色 */
+  --lotus: #efaec4; /* 藕荷粉 */
+  --apricot: #f7c983; /* 杏黄 */
+  --azure: #a2d0ef; /* 天青 */
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper-100 text-ink-700 antialiased;
+    /* 纸纹底纹：轻微手绘纸质感 */
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(251, 224, 184, 0.28), transparent 55%),
+      radial-gradient(circle at 85% 12%, rgba(203, 229, 247, 0.26), transparent 50%),
+      radial-gradient(circle at 70% 88%, rgba(246, 207, 221, 0.22), transparent 55%);
+    background-attachment: fixed;
+    font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  }
+  /* 国风标题字：楷体感 */
+  h1,
+  h2,
+  .font-hand {
+    font-family: 'STKaiti', 'KaiTi', 'Songti SC', 'PingFang SC', serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  /* ---------- 纸质卡片：轻描边 + 纸纹 + 柔和阴影 ---------- */
+  .card-paper {
+    @apply relative rounded-3xl border border-[#e8dcc8] bg-paper-50 shadow-paper;
+  }
+  .card-paper::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-3xl bg-paper-grain opacity-70;
+  }
+
+  /* ---------- 墨线：手绘风不规则描边（用滤镜模拟笔触） ---------- */
+  .ink-line {
+    @apply border border-ink-600/25;
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+  .ink-box {
+    border: 1.5px solid rgba(51, 45, 38, 0.55);
+    border-radius: 255px 18px 225px 18px/18px 225px 18px 255px;
+  }
+
+  /* ---------- 撕拉片纸张：不规则边缘 + 撕痕阴影 ---------- */
+  .tear-paper {
+    /* 锯齿状撕纸边缘：左右不对称的 clip-path */
+    clip-path: polygon(
+      0 0,
+      100% 1.2%,
+      99.4% 8%,
+      100% 16%,
+      99.2% 25%,
+      100% 34%,
+      99.6% 44%,
+      100% 54%,
+      99.3% 63%,
+      100% 72%,
+      99.5% 82%,
+      100% 91%,
+      99.4% 100%,
+      0 99%,
+      0.6% 88%,
+      0 79%,
+      0.8% 68%,
+      0 58%,
+      0.7% 47%,
+      0 37%,
+      0.5% 26%,
+      0 16%,
+      0.7% 7%
+    );
+    filter: drop-shadow(-6px 4px 12px rgba(120, 100, 70, 0.22));
+  }
+  /* 撕痕：面板被撕下的一侧，用渐变模拟毛边 */
+  .tear-edge-left::before {
+    content: '';
+    @apply pointer-events-none absolute inset-y-0 left-0 w-4;
+    background: linear-gradient(to right, rgba(255, 253, 249, 0.95), rgba(255, 253, 249, 0));
+    mix-blend-mode: lighten;
+  }
+  .tear-jagged {
+    /* 撕口毛边：用重复径向渐变画出纸张纤维 */
+    background-image:
+      radial-gradient(circle at 0 4px, rgba(255, 255, 255, 0) 2px, rgba(232, 220, 200, 0.9) 2.5px, transparent 3.5px),
+      radial-gradient(circle at 0 14px, rgba(255, 255, 255, 0) 2px, rgba(232, 220, 200, 0.75) 2.5px, transparent 3.5px);
+    background-size: 8px 20px;
+    background-repeat: repeat-y;
+  }
+
+  /* ---------- 印章按钮 ---------- */
+  .seal-btn {
+    @apply inline-flex items-center gap-1.5 rounded-2xl bg-jade-500 text-white shadow-soft transition-all;
+    border-radius: 225px 16px 225px 16px/16px 225px 16px 225px;
+  }
+
+  /* ---------- 隐藏滚动条（横向 tab 用） ---------- */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* 细滚动条，配合纸质主题 */
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d9cdb8;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #c4b49a;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 手绘地图节点的呼吸动效（SVG 内使用） */
+@keyframes node-pulse {
+  0%,
+  100% {
+    r: 9;
+    opacity: 0.95;
+  }
+  50% {
+    r: 12;
+    opacity: 0.75;
+  }
+}
+
+/* 减少动效偏好：尊重系统设置，关闭大部分动画 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

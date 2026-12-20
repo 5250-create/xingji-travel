@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# 支付密钥与本地订单数据（禁止提交）
+.env
+server/data
+.alipay-sandbox.json
